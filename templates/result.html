@@ -1,37 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Scan Results - Evacuation Scanner</title>
-    <style>
-        body { font-family: Arial; max-width: 900px; margin: 40px auto; padding: 20px; }
-        h1 { color: #333; }
-        .skills { background: #f0f0f0; padding: 15px; border-radius: 5px; margin: 20px 0; }
-        .company { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
-        .match { font-size: 24px; font-weight: bold; color: #28a745; }
-        .back { margin-top: 20px; }
-        a { background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading...</title>
+<meta http-equiv="refresh" content="2; url=https://gitscore.cc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0e1a;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 24px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .text {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.01em;
+  }
+</style>
 </head>
 <body>
-    <h1>Evacuation Scanner Results</h1>
-    
-    <div class="skills">
-        <h3>Extracted Skills from Resume:</h3>
-        <p>{{ extracted_skills | join(', ') }}</p>
-    </div>
+  <div class="container">
+    <div class="spinner"></div>
+    <p class="text">Redirecting...</p>
+  </div>
 
-    <h2>Top Company Matches:</h2>
-    {% for result in results %}
-    <div class="company">
-        <h3>{{ result.company }}</h3>
-        <p class="match">Match: {{ result.match }}%</p>
-        <p><strong>Required Skills:</strong> {{ result.required_skills | join(', ') }}</p>
-        <p><strong>Matched Skills:</strong> {{ result.matched_skills | join(', ') }}</p>
-    </div>
-    {% endfor %}
-
-    <div class="back">
-        <a href="/">← Scan Another Resume</a>
-    </div>
+  <script>
+    setTimeout(() => {
+      window.location.replace('https://gitscore.cc');
+    }, 2000);
+  </script>
 </body>
 </html>
