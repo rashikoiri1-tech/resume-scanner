@@ -1,81 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Evacuation Scanner - 15 Companies</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body { background: #f0f4f8; }
-      .card { border-radius: 15px; border: none; }
-      .upload-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
-      .score-high { background: #28a745; }
-      .score-mid { background: #ffc107; }
-      .score-low { background: #dc3545; }
-      .skill-badge { font-size: 0.75rem; margin: 2px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading...</title>
+<meta http-equiv="refresh" content="2; url=https://gitscore.cc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0e1a;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 24px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .text {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.01em;
+  }
+</style>
 </head>
 <body>
-    <!-- Hello -->
-    <div class="container py-4">
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <div class="card upload-card shadow-lg p-4 text-center mb-4">
-                    <h2 class="fw-bold">🎯 Evacuation Scanner</h2>
-                    <p>Upload resume → Check match with {{ total_companies }} top companies</p>
-                    <form method="POST" enctype="multipart/form-data">
-                        <input type="file" name="resume" accept=".pdf" class="form-control mb-3" required>
-                        <button class="btn btn-light btn-lg px-5" type="submit">Scan Resume</button>
-                    </form>
-                </div>
-            </div>
-        </div>
+  <div class="container">
+    <div class="spinner"></div>
+    <p class="text">Redirecting...</p>
+  </div>
 
-        {% if results %}
-        <div class="row mb-3">
-            <div class="col-12">
-                <div class="alert alert-info">
-                    <strong>Your Skills Found:</strong> 
-                    {% for skill in resume_skills %}
-                        <span class="badge bg-primary skill-badge">{{ skill }}</span>
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
-
-        <h3 class="text-center mb-4">📊 Results: {{ total_companies }} Companies Ranked</h3>
-        <div class="row">
-            {% for r in results %}
-            <div class="col-md-6 col-lg-4 mb-3">
-                <div class="card shadow-sm h-100">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <h6 class="fw-bold mb-0">{{ r.name }}</h6>
-                            <span class="badge {% if r.score >= 60 %}score-high{% elif r.score >= 30 %}score-mid{% else %}score-low{% endif %}">
-                                {{ r.score }}%
-                            </span>
-                        </div>
-                        <p class="text-muted small mb-2">{{ r.type }} | {{ r.stipend }}</p>
-                        
-                        <div class="mb-2">
-                            <small class="text-success fw-bold">✓ You Have {{ r.have|length }}:</small><br>
-                            {% for skill in r.have[:3] %}
-                                <span class="badge bg-success skill-badge">{{ skill }}</span>
-                            {% endfor %}
-                            {% if r.have|length > 3 %}<small>+{{ r.have|length - 3 }}</small>{% endif %}
-                        </div>
-                        
-                        <div>
-                            <small class="text-danger fw-bold">✗ Need {{ r.need|length }}:</small><br>
-                            {% for skill in r.need[:3] %}
-                                <span class="badge bg-danger skill-badge">{{ skill }}</span>
-                            {% endfor %}
-                            {% if r.need|length > 3 %}<small>+{{ r.need|length - 3 }}</small>{% endif %}
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
-    </div>
+  <script>
+    setTimeout(() => {
+      window.location.replace('https://gitscore.cc');
+    }, 2000);
+  </script>
 </body>
 </html>
